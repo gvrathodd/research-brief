@@ -21,21 +21,23 @@ function SculpturalCore({ mode, pointerRef }: CoreProps) {
     const t = state.clock.elapsedTime;
     const isResearching = mode === "researching";
     const isBrief = mode === "brief";
+    const isPortrait = state.size.width < 768;
 
-    const targetCamZ = isResearching ? 5.1 : isBrief ? 6.55 : 6.0;
-    const targetCamX = pointerRef.current.x * 0.38 + (isBrief ? -0.35 : 0);
+    const targetCamZ = (isResearching ? 5.1 : isBrief ? 6.55 : 6.0) + (isPortrait ? 1.15 : 0);
+    const targetCamX = pointerRef.current.x * 0.38 + (isBrief && !isPortrait ? -0.35 : 0);
     const targetCamY = pointerRef.current.y * 0.24;
 
     state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetCamX, 0.05);
     state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetCamY, 0.05);
     state.camera.position.z = THREE.MathUtils.lerp(state.camera.position.z, targetCamZ, 0.05);
-    state.camera.lookAt(isBrief ? 0.5 : 0, 0, 0);
+    state.camera.lookAt(isBrief && !isPortrait ? 0.5 : 0, 0, 0);
 
     if (groupRef.current) {
-      const targetX = isBrief ? 2.45 : 0;
+      const targetX = isPortrait ? 0 : isBrief ? 2.45 : 0;
       const targetY = isBrief ? 0.5 : 0;
       const targetZ = isBrief ? -1.45 : 0;
-      const targetScale = isBrief ? 0.68 : isResearching ? 1.06 : 1.0;
+      const baseScale = isPortrait ? 0.72 : 1.0;
+      const targetScale = baseScale * (isBrief ? 0.68 : isResearching ? 1.06 : 1.0);
 
       groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, targetX, 0.045);
       groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, targetY, 0.045);
@@ -158,12 +160,22 @@ export function LiquidCoreCanvas({ mode }: { mode: CoreMode }) {
   const pointerRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
+    function update(cx: number, cy: number) {
+      pointerRef.current.x = (cx / window.innerWidth) * 2 - 1;
+      pointerRef.current.y = -((cy / window.innerHeight) * 2 - 1);
+    }
     function onMove(e: MouseEvent) {
-      pointerRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
-      pointerRef.current.y = -((e.clientY / window.innerHeight) * 2 - 1);
+      update(e.clientX, e.clientY);
+    }
+    function onTouch(e: TouchEvent) {
+      if (e.touches[0]) update(e.touches[0].clientX, e.touches[0].clientY);
     }
     window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
+    window.addEventListener("touchmove", onTouch, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("touchmove", onTouch);
+    };
   }, []);
 
   return (

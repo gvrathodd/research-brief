@@ -68,6 +68,7 @@ body,
   font-family: "Inter", system-ui, sans-serif;
   font-size: 15px;
   line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 #out .brief h1 {
   font-family: "Instrument Serif", Georgia, serif;
@@ -164,6 +165,14 @@ body,
   color: #ff8c52;
   text-decoration: underline;
   text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  #out .brief table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 #out .brief .gaps {
   padding-left: 18px;

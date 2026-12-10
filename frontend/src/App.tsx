@@ -202,7 +202,7 @@ export default function App() {
             <label htmlFor="topic" className="sr-only">
               Topic
             </label>
-            <div className="dock-focus-ring hud-glass-elevated flex items-center gap-2 rounded-2xl p-2 pl-4">
+            <div className="dock-focus-ring hud-glass-elevated flex flex-col gap-2 rounded-2xl p-2 sm:flex-row sm:items-center sm:pl-4">
               <input
                 ref={topicInputRef}
                 id="topic"
@@ -210,14 +210,14 @@ export default function App() {
                 required
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                placeholder="Enter a topic or question, e.g. Electric vehicle adoption in Norway"
-                className="flex-1 bg-transparent py-2 text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+                placeholder="Topic or question, e.g. Electric vehicles in Norway"
+                className="min-h-[44px] flex-1 bg-transparent px-2 py-2 text-base text-white placeholder:text-zinc-500 focus:outline-none sm:min-h-0 sm:px-0 sm:text-sm"
               />
               <motion.button
                 type="submit"
                 disabled={running}
                 whileTap={{ scale: 0.96 }}
-                className="h-10 shrink-0 rounded-xl bg-[#FF5500] px-5 font-mono text-xs font-semibold text-black transition-opacity disabled:cursor-progress disabled:opacity-50"
+                className="h-11 w-full shrink-0 rounded-xl bg-[#FF5500] px-5 font-mono text-xs font-semibold text-black transition-opacity disabled:cursor-progress disabled:opacity-50 sm:h-10 sm:w-auto"
               >
                 {running ? "Synthesizing…" : "Write brief"}
               </motion.button>
@@ -250,7 +250,7 @@ export default function App() {
             </div>
 
             <details className="hud-glass rounded-xl px-4 py-2.5">
-              <summary className="cursor-pointer font-mono text-[11px] text-zinc-400 hover:text-white">
+              <summary className="min-h-[32px] cursor-pointer py-1 font-mono text-[11px] text-zinc-400 hover:text-white">
                 Attach custom source URLs (up to 5)
               </summary>
               <textarea
@@ -258,7 +258,7 @@ export default function App() {
                 value={urls}
                 onChange={(e) => setUrls(e.target.value)}
                 placeholder="https://…"
-                className="mt-2.5 w-full rounded-lg border border-white/10 bg-black/40 p-2.5 font-mono text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-[#FF5500] focus:outline-none"
+                className="mt-2.5 w-full rounded-lg border border-white/10 bg-black/40 p-2.5 font-mono text-base text-zinc-100 placeholder:text-zinc-600 focus:border-[#FF5500] focus:outline-none sm:text-xs"
               />
             </details>
 
@@ -343,7 +343,7 @@ export default function App() {
               >
                 <div
                   id="out"
-                  className="hud-glass-elevated rounded-2xl p-6 sm:p-10 lg:col-span-8"
+                  className="hud-glass-elevated rounded-2xl p-4 sm:p-8 lg:col-span-8 lg:p-10"
                   dangerouslySetInnerHTML={{ __html: briefHtml }}
                 />
 
