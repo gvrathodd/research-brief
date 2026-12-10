@@ -6,8 +6,8 @@ from pathlib import Path
 
 _STATIC = Path(__file__).resolve().parent.parent / "static"
 CSS = (_STATIC / "brief.css").read_text(encoding="utf-8")
-FONTS = ("<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600"
-         "&family=Schibsted+Grotesk:wght@400;500;600&display=swap'>")
+FONTS = ("<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600"
+         "&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap'>")
 
 
 def _refs(refs: list[int]) -> str:
@@ -47,5 +47,5 @@ def to_html(b: dict, standalone: bool = False) -> str:
     if not standalone:
         return inner
     return (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-            f"<title>{escape(b.get('title', 'Brief'))}</title>{FONTS}<style>body{{margin:0;padding:24px 12px;background:#eef0f3}}"
+            f"<title>{escape(b.get('title', 'Brief'))}</title>{FONTS}<style>body{{margin:0;padding:24px 12px;background:#faf9f6}}"
             f"@media print{{body{{background:#fff;padding:0}}}}{CSS}</style></head><body>{inner}</body></html>")
