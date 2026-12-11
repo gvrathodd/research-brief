@@ -171,7 +171,7 @@ export default function App() {
                 : "checking…"}
             </span>
             <a
-              href="https://github.com/gvrathodd/research-brief"
+              href="https://github.com/NeelMoradiya196/research-brief"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded border border-white/10 px-2.5 py-1 font-mono text-[11px] text-zinc-400 transition-colors hover:border-[#FF5500]/60 hover:text-white"
